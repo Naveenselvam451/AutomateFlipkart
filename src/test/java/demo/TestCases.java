@@ -9,7 +9,7 @@ import org.openqa.selenium.logging.LoggingPreferences;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
-
+import org.testng.Assert;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
@@ -25,6 +25,38 @@ public class TestCases {
      * TODO: Write your tests here with testng @Test annotation. 
      * Follow `testCase01` `testCase02`... format or what is provided in instructions
      */
+    @Test
+    public void testCase01() throws InterruptedException{
+        Wrappers wrappers = new Wrappers(driver);
+        wrappers.navigateToHomePage();
+        wrappers.searchForProduct("Washing Machine");
+        Thread.sleep(2000);
+        wrappers.sortBy("Popularity");
+        Boolean status = wrappers.countOfItems("4");
+        Assert.assertTrue(status);
+        
+    }
+
+    @Test
+    public void testCase02() throws InterruptedException{
+        Wrappers wrappers = new Wrappers(driver);
+        wrappers.navigateToHomePage();
+        wrappers.searchForProduct("iPhone");
+        Thread.sleep(2000);
+         Boolean status =   wrappers.DiscountOfPercentage(17);
+         Assert.assertTrue(status);
+
+       
+    }
+    @Test
+    public void testCase03() throws InterruptedException{
+        Wrappers wrappers = new Wrappers(driver);
+        wrappers.navigateToHomePage();
+        wrappers.searchForProduct("Coffee Mug");
+        Thread.sleep(2000);
+        Boolean status = wrappers.TitleAndImageurl();
+        Assert.assertTrue(status);
+    }
 
      
     /*
